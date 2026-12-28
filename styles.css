@@ -12,18 +12,13 @@
 .tech-group span{display:flex;align-items:center;justify-content:center;min-width:clamp(98px,12vw,144px);height:64px}
 .tech-group img{width:clamp(40px,5vw,52px);height:52px;object-fit:contain}
 .tech-group img[alt="ROS 2"]{width:86px;filter:brightness(0) invert(1)}
-.tech-toggle{position:absolute;right:0;top:15px;display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:var(--muted);cursor:pointer}
-.tech-toggle:hover,.tech-toggle:focus-visible{color:var(--accent)}
-.tech-toggle:before{content:"";box-sizing:content-box;width:4px;height:12px;border-inline:3px solid}
-.paused .tech-toggle:before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
-.paused .tech-track{animation-play-state:paused}
 @keyframes tech-scroll{to{transform:translateX(-50%)}}
 @media (hover:hover){.tech-window:hover .tech-track{animation-play-state:paused}}
 @media (prefers-reduced-motion:reduce){
   .tech-window{mask-image:none}
   .tech-track{animation:none;width:100%}
   .tech-group{flex-wrap:wrap;min-width:0;width:100%;justify-content:center}
-  .tech-group[aria-hidden],.tech-toggle{display:none}
+  .tech-group[aria-hidden]{display:none}
 }
 /* Devicon logos
 The MIT License (MIT)

@@ -34,16 +34,8 @@ function technologyStrip(names) {
       <div class="tech-group">${items}</div>
       <div class="tech-group" aria-hidden="true">${items}</div>
     </div></div>
-    <button class="tech-toggle" type="button" aria-label="Pause logo animation"></button>
   </div>`;
 }
-
-document.addEventListener('click', event => {
-  const toggle = event.target.closest('.tech-toggle');
-  if (!toggle) return;
-  const paused = toggle.closest('.tech-strip').classList.toggle('paused');
-  toggle.setAttribute('aria-label', paused ? 'Resume logo animation' : 'Pause logo animation');
-});
 
 function home(data) { const p=data.profile; return `<main id="main"><div class="wrap"><section class="hero"><div class="badge">${escapeHTML(p.role)}</div><h1>${escapeHTML(p.name)}</h1><h2 class="headline">${escapeHTML(p.headline)} <span>${escapeHTML(p.headlineAccent)}</span></h2><p class="hero-intro">${escapeHTML(p.intro)}</p><div class="actions"><a class="button primary" href="${localLink('projects.html')}">View My Work</a><a class="button" href="${localLink('about.html')}">About Me</a>${external(p.linkedin,'LinkedIn','button')}</div>${technologyStrip(data.technologies)}</section>${expertise(data)}<section class="section"><h2 class="section-title">${escapeHTML(data.pages.featuredTitle)}</h2><div class="projects-grid">${data.projects.filter(p=>p.featured).map(projectCard).join('')}</div><div class="actions"><a class="button" href="${localLink('projects.html')}">View All Projects <span aria-hidden="true">→</span></a></div></section><section class="section"><h2 class="section-title">${escapeHTML(data.pages.quickLinksTitle)}</h2><div class="quick-grid">${[['about.html','About Me','Experience & education'],['projects.html','Projects','Robotics & vision work'],['contact.html','Contact','Get in touch']].map(([url,title,desc])=>`<a class="panel quick" href="${localLink(url)}"><div><strong>${title}</strong><p>${desc}</p></div><span aria-hidden="true">↗</span></a>`).join('')}</div></section></div></main>`; }
 function heading(title,intro) { return `<div class="page-heading"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(intro)}</p></div>`; }
