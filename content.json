@@ -15,10 +15,9 @@
     "portrait": "assets/profile_photo.png",
     "footer": "Robotics engineer working at the intersection of perception, control, and AI.",
     "about": [
-      "Hi! I’m Souvik, a founding engineer based in Porto, Portugal. I work on modular robots that swap tools to take on different jobs on construction sites.",
-      "In France, I developed a vision-based positioning system for remote-handling robots working on one of the world’s most ambitious fusion energy programmes. At robotics startups across the EU, I built and integrated perception and planning pipelines for humanoid robots. These systems enable loco-manipulation, helping robots handle objects while moving through complex, unstructured environments.",
-      "I studied Power Engineering in Kolkata and earned my master’s in Control & Robotics in Nantes. My favourite part of robotics is taking an idea out of simulation and seeing how it holds up on a real machine.",
-      "In my spare time, I love cooking and travelling. I’m also an avid reader of non-fiction. And as far as I’m concerned, food is life!"
+      "Hi! I’m Souvik, a Founding Engineer at Bumatic based in Porto, Portugal. We build modular robots that swap tools to take on different jobs on construction sites.",
+      "How does a robot know what to do when the world around it changes? That question keeps me coming back to robotics. In France, I built a vision system to position remote-handling robots with submillimeter accuracy. Later, I worked on helping humanoid robots move and handle objects in unfamiliar spaces.",
+      "I studied Power Engineering at Jadavpur University in Kolkata and earned my master’s in Control & Robotics at École Centrale de Nantes. These days, my favorite part of robotics is taking an idea out of simulation and seeing how it holds up on a real machine."
     ]
   },
   "pages": {
