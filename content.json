@@ -7,7 +7,7 @@
     "headline": "Building Robots",
     "headlineAccent": "That Build Our World",
     "intro": "I build perception and control systems that help robots map their surroundings, plan movements and handle objects. I test them in simulation and deploy them on physical robots.",
-    "location": "Viseu, Portugal",
+    "location": "Porto, Portugal",
     "email": "sroyy57@gmail.com",
     "github": "https://github.com/Royy57",
     "linkedin": "https://www.linkedin.com/in/souvik-roy57/",
@@ -15,9 +15,9 @@
     "portrait": "",
     "footer": "Robotics engineer working at the intersection of perception, control, and AI.",
     "about": [
-      "I’m a Robotics Engineer at EVO in Viseu, Portugal, building perception, control, and reinforcement and imitation learning systems for quadruped and humanoid robots, with a focus on sim-to-real transfer.",
-      "I hold a master’s degree in Advanced Robotics from École Centrale de Nantes. Previously, I developed a vision-based positioning system for remote-handling robots at ITER, and led technical vision and R&D at ME3D.",
-      "My interests span motion planning and control, computer vision, and reinforcement learning. I enjoy solving engineering problems that connect robotics research with real-world deployment."
+      "Souvik Roy is a robotics engineer based in Porto, Portugal. He holds a master’s degree in Control & Robotics from École Centrale de Nantes in France and a bachelor’s degree in Power Engineering from Jadavpur University in Kolkata, India.",
+      "At ITER (International Thermonuclear Experimental Reactor) in France, he developed a vision-based positioning system for remote-handling robots. At robotics startups in Europe, he built and integrated perception and planning systems that allow humanoid robots to move and manipulate objects in complex, unstructured environments.",
+      "His interests include motion planning and control, computer vision, robot perception and reinforcement learning. He enjoys solving complex engineering problems and turning robotics research into reliable real-world applications."
     ]
   },
   "pages": {
@@ -25,7 +25,7 @@
     "featuredTitle": "Featured Projects",
     "quickLinksTitle": "Quick Links",
     "aboutTitle": "About Me",
-    "aboutIntro": "Perception, control, and learning. From research to robots in the real world.",
+    "aboutIntro": "Founding Engineer at Bumatic",
     "projectsTitle": "Projects",
     "projectsIntro": "Selected work in robotic perception, autonomous navigation, and vision systems.",
     "contactTitle": "Let’s Connect",
@@ -41,15 +41,14 @@
     {"title": "Software & Deployment", "items": ["C++", "Python", "CMake", "Linux", "Git", "Docker", "Dev Containers"]}
   ],
   "experience": [
-    {"role": "Robotics Engineer", "organization": "EVO", "period": "May 2026 — Present", "location": "Viseu, Portugal", "description": "Building robot perception, control, and reinforcement and imitation learning systems, with a focus on sim-to-real transfer for quadruped and humanoid robots."},
-    {"role": "Co-Founder & CTO", "organization": "ME3D", "period": "Oct 2025 — Mar 2026", "location": "Boulogne-Billancourt, France", "description": "Led the technical vision and R&D for a deep-tech platform applying AI-driven spatial intelligence to fashion e-commerce."},
-    {"role": "Robot Vision Engineer", "organization": "ITER Organization", "period": "Feb 2025 — Aug 2025", "location": "Saint-Paul-lez-Durance, France", "description": "Developed a high-precision vision-based positioning system for remote-handling robots. Worked on fiducial detection, 6DoF pose estimation, stereo and hand–eye calibration, and vision-to-robot integration."},
-    {"role": "Robotics Project Associate", "organization": "LS2N", "period": "Dec 2023 — May 2024", "location": "Nantes, France", "description": "Developed a Python application for inertial parameter identification on a Franka Emika robot using recursive Newton–Euler dynamics, least-squares optimization, and SVD."},
-    {"role": "AI Analyst", "organization": "The Smart Cube", "period": "Jul 2022 — Dec 2022", "location": "Noida, India", "description": "Built statistical and predictive models and automated data preparation workflows using Python and SQL."}
+    {"role": "Robotics Engineer", "organization": "EVO", "period": "May 2026 — Dec 2026", "location": "Viseu, Portugal", "description": "Built perception, control and reinforcement learning systems for humanoid robots, focusing on transferring behaviors learned in simulation to physical robots."},
+    {"role": "Co-Founder & CTO", "organization": "ME3D", "period": "Oct 2025 — Mar 2026", "location": "Boulogne-Billancourt, France", "description": "Led technical strategy and R&D for a platform that applied AI-driven spatial intelligence to fashion e-commerce."},
+    {"role": "Robot Vision Engineer", "organization": "ITER Organization", "period": "Feb 2025 — Aug 2025", "location": "Saint-Paul-lez-Durance, France", "description": "Developed a vision-based positioning system for ITER’s remote-handling robots, achieving submillimeter accuracy in tests for operations inside the tokamak."},
+    {"role": "Robotics Software Engineer", "organization": "LS2N — Laboratoire des Sciences du Numérique de Nantes", "period": "Dec 2023 — May 2024", "location": "Nantes, France", "description": "Developed algorithms and automated workflows to identify the dynamic parameters of a Franka Emika robot under the supervision of Prof. Juan Sandoval in the RoMaS team."}
   ],
   "education": [
-    {"degree": "MSc, Advanced Robotics", "institution": "École Centrale de Nantes", "period": "2023 — 2025", "description": "Robot programming, computer vision, artificial intelligence, optimization, kinematics and dynamics, and mobile robotics."},
-    {"degree": "BE, Power Engineering", "institution": "Jadavpur University", "period": "2018 — 2022", "description": "Control systems, signal processing, power electronics, neural networks, and digital and analog electronics."}
+    {"degree": "Master’s in Control & Robotics", "institution": "École Centrale de Nantes", "period": "2023 — 2025", "description": "Nantes, France"},
+    {"degree": "BE, Power Engineering", "institution": "Jadavpur University", "period": "2018 — 2022", "description": "Kolkata, India"}
   ],
   "projects": [
     {"id": "ros2-moveit-pick-and-place", "title": "Autonomous Pick-and-Place with MoveIt 2", "category": "Robotic Manipulation", "summary": "A six-axis robot arm identifies objects on a cluttered table and plans collision-free grasps in Gazebo.", "tags": ["ROS 2", "MoveIt 2", "Gazebo", "PCL", "OMPL"], "featured": true, "image": "", "imageAlt": "", "repository": "https://github.com/Royy57/ros2-moveit-pick-and-place", "demo": "", "overview": "The Cobot 280 uses point clouds to locate objects instead of relying on predefined poses.", "contributions": ["Segmented the tabletop and clustered objects using PCL.", "Planned grasp, lift and placement motions with MoveIt Task Constructor, OMPL and Cartesian paths."], "results": "Achieved placement accuracy of less than 1 cm in simulation."},
