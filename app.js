@@ -54,7 +54,43 @@ function technologyStrip(names) {
 
 function home(data) { const p=data.profile; return `<main id="main"><div class="wrap"><section class="hero"><div class="badge">${escapeHTML(p.role)}</div><h1>${escapeHTML(p.name)}</h1><h2 class="headline">${escapeHTML(p.headline)} <span>${escapeHTML(p.headlineAccent)}</span></h2><p class="hero-intro">${escapeHTML(p.intro)}</p><div class="actions"><a class="button primary" href="#featured">View My Work</a><a class="button" href="${localLink('about.html')}">About Me</a>${external(p.linkedin,'LinkedIn','button')}</div>${technologyStrip(data.technologies)}</section>${expertise(data)}<section class="section" id="featured"><h2 class="section-title">${escapeHTML(data.pages.featuredTitle)}</h2><div class="projects-grid">${data.projects.filter(p=>p.featured).map(projectCard).join('')}</div><div class="actions"><a class="button" href="${localLink('projects.html')}">View All Projects <span aria-hidden="true">→</span></a></div></section><section class="section"><h2 class="section-title">${escapeHTML(data.pages.quickLinksTitle)}</h2><div class="quick-grid">${[['about.html','About Me','Experience & education'],['projects.html','Projects','Robotics & vision work'],['contact.html','Contact','Get in touch']].map(([url,title,desc])=>`<a class="panel quick" href="${localLink(url)}"><div><strong>${title}</strong><p>${desc}</p></div><span aria-hidden="true">↗</span></a>`).join('')}</div></section></div></main>`; }
 function heading(title,intro) { return `<div class="page-heading"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(intro)}</p></div>`; }
-function about(data) { const p=data.profile; return `<main id="main" class="wrap">${heading(data.pages.aboutTitle,data.pages.aboutIntro)}<section class="section about-intro"><div class="prose">${p.about.map(t=>`<p>${escapeHTML(t)}</p>`).join('')}<div class="meta">${escapeHTML(p.location)}</div>${external(p.resume,'Download Résumé','button')}</div>${safeURL(p.portrait)?`<img class="portrait" src="${escapeHTML(safeURL(p.portrait))}" alt="${escapeHTML(p.name)}">`:''}</section><section class="section"><h2 class="section-title">Experience</h2><div class="timeline">${data.experience.map(e=>`<article class="panel experience"><h3>${escapeHTML(e.role)}</h3><div class="organization">${escapeHTML(e.organization)}</div><div class="meta">${escapeHTML(e.period)}${e.location?' · '+escapeHTML(e.location):''}</div><p>${escapeHTML(e.description)}</p></article>`).join('')}</div></section><section class="section"><h2 class="section-title">Education</h2><div class="education-grid">${data.education.map(e=>`<article class="panel"><div class="meta">${escapeHTML(e.period)}</div><h3>${escapeHTML(e.degree)}</h3><div class="organization">${escapeHTML(e.institution)}</div><p>${escapeHTML(e.description)}</p></article>`).join('')}</div></section></main>`; }
+function about(data) {
+  const p = data.profile;
+  const portrait = safeURL(p.portrait);
+  return `<main id="main" class="wrap bio">
+    <img class="bio-cover" src="assets/cover_pic.jpg" width="800" height="200" alt="">
+    <section class="bio-intro">
+      <div class="identity">
+        ${portrait ? `<img class="portrait" src="${escapeHTML(portrait)}" alt="${escapeHTML(p.name)}">` : ''}
+        <div>
+          <h1>${escapeHTML(p.name)}</h1>
+          <div class="organization">${escapeHTML(data.pages.aboutIntro)}</div>
+          <div class="meta">${escapeHTML(p.location)}</div>
+          ${external(p.resume,'Download Résumé','button')}
+        </div>
+      </div>
+      <div class="prose">
+        <h2 class="eyebrow">${escapeHTML(data.pages.aboutTitle)}</h2>
+        ${p.about.map(t=>`<p>${escapeHTML(t)}</p>`).join('')}
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">${data.experience.map(e=>`<article class="career-row">
+        <div class="meta">${escapeHTML(e.period)}<span>${escapeHTML(e.location)}</span></div>
+        <div><h3>${escapeHTML(e.role)}</h3><div class="organization">${escapeHTML(e.organization)}</div>
+        <p>${escapeHTML(e.description)}</p></div>
+      </article>`).join('')}</div>
+    </section>
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="education-grid">${data.education.map(e=>`<article class="panel">
+        <div class="meta">${escapeHTML(e.period)}</div><h3>${escapeHTML(e.degree)}</h3>
+        <div class="organization">${escapeHTML(e.institution)}</div><p>${escapeHTML(e.description)}</p>
+      </article>`).join('')}</div>
+    </section>
+  </main>`;
+}
 function projects(data) { return `<main id="main" class="wrap">${heading(data.pages.projectsTitle,data.pages.projectsIntro)}<section class="section"><div class="projects-grid">${data.projects.map(projectCard).join('')}</div>${!data.projects.length?'<p class="empty">Projects will be shared here soon.</p>':''}</section></main>`; }
 function contact(data) {const p=data.profile;return `<main id="main" class="wrap">${heading(data.pages.contactTitle,data.pages.contactIntro)}<div class="contact-grid"><section class="panel contact-card"><div class="eyebrow">Get in touch</div><h2>Let’s talk robotics.</h2><p>${escapeHTML(p.location)}</p>${p.email?`<p><a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a></p><a class="button primary" href="mailto:${escapeHTML(p.email)}">Send an Email <span aria-hidden="true">↗</span></a>`:''}</section><section class="contact-links" aria-label="Professional profiles">${safeURL(p.linkedin)?`<a class="panel quick" href="${escapeHTML(safeURL(p.linkedin))}" target="_blank" rel="noopener noreferrer"><strong>LinkedIn <span aria-hidden="true">↗</span></strong><p>Experience, updates, and conversations</p></a>`:''}${safeURL(p.github)?`<a class="panel quick" href="${escapeHTML(safeURL(p.github))}" target="_blank" rel="noopener noreferrer"><strong>GitHub <span aria-hidden="true">↗</span></strong><p>Code, experiments, and robotics projects</p></a>`:''}</section></div></main>`;}
 function project(data) { const id=new URLSearchParams(location.search).get('id'),p=data.projects.find(x=>x.id===id);if(!p){document.title='Project not found | '+data.profile.name;return `<main id="main" class="wrap">${heading('Project not found','This project may have been renamed or removed.')}<div class="center"><a class="button primary" href="${localLink('projects.html')}">Browse Projects</a></div></main>`;}document.title=p.title+' | '+data.profile.name;return `<main id="main" class="wrap detail"><a class="back" href="${localLink('projects.html')}">← All Projects</a><section class="section"><div class="eyebrow">${escapeHTML(p.category)}</div><h1>${escapeHTML(p.title)}</h1>${tags(p.tags)}<p>${escapeHTML(p.summary)}</p>${safeURL(p.image)?`<img class="detail-image" src="${escapeHTML(safeURL(p.image))}" alt="${escapeHTML(p.imageAlt||p.title)}">`:''}<h2>Overview</h2><p>${escapeHTML(p.overview)}</p>${p.contributions.length?`<h2>My Contribution</h2><ul>${p.contributions.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`:''}${p.results?`<h2>Results & Learnings</h2><p>${escapeHTML(p.results)}</p>`:''}<div class="actions">${external(p.repository,'View Code on GitHub','button primary')}${external(p.demo,'Watch Demo','button')}</div></section></main>`;}
