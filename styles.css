@@ -9,11 +9,17 @@
 .tech-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .tech-track{display:flex;width:max-content;animation:tech-scroll 32s linear infinite}
 .tech-group{display:flex;align-items:center;justify-content:space-around;min-width:min(1120px,100vw)}
-.tech-group span{display:flex;align-items:center;justify-content:center;min-width:clamp(98px,12vw,144px);height:64px}
-.tech-group img{width:clamp(40px,5vw,52px);height:52px;object-fit:contain}
-.tech-group img[alt="ROS 2"]{width:86px;filter:brightness(0) invert(1)}
+.tech-group span{display:flex;flex-direction:column;gap:10px;color:#94a3b8;font-size:14px;font-weight:500;line-height:20px;align-items:center;justify-content:center;min-width:clamp(98px,12vw,144px);padding:6px 0;transition:color .2s}
+.tech-group img{width:clamp(48px,5vw,52px);height:52px;object-fit:contain;transition:transform .2s}
+.tech-group img[src$="/ros.svg"]{width:86px;filter:brightness(0) invert(1)}
 @keyframes tech-scroll{to{transform:translateX(-50%)}}
-@media (hover:hover){.tech-window:hover .tech-track{animation-play-state:paused}}
+@media (hover:hover){
+  .tech-window:hover .tech-track{animation-play-state:paused}
+  .tech-group span:hover{color:var(--accent)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .tech-group span:hover img{transform:scale(1.08)}
+}
 @media (prefers-reduced-motion:reduce){
   .tech-window{mask-image:none}
   .tech-track{animation:none;width:100%}

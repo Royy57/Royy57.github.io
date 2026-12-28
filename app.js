@@ -25,8 +25,8 @@ function technologyStrip(names) {
   const items = names.map(name => {
     const file = logos.get(name);
     const label = escapeHTML(name);
-    const mark = file ? `<img src="assets/tech/${file}.svg" alt="${label}">` : label;
-    return `<span title="${label}">${mark}</span>`;
+    const mark = file ? `<img src="assets/tech/${file}.svg" alt="">` : "";
+    return `<span>${mark}${label}</span>`;
   }).join('');
   return `<div class="tech-strip">
     <div class="eyebrow">Core Technologies</div>
