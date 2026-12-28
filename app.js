@@ -20,7 +20,7 @@ function projectCard(p) { const image=safeURL(p.image); return `<article class="
 function technologyStrip(names) {
   const logos = new Map([
     ['ROS 2','ros.svg'], ['Python','python.svg'], ['C++','cplusplus.svg'], ['OpenCV','opencv.svg'],
-    ['PyTorch','pytorch.svg'], ['Gazebo','gazebo.svg'], ['Isaac Sim','isaacsim.ico'], ['Docker','docker.svg'], ['Linux','linux.svg']
+    ['PyTorch','pytorch.svg'], ['Gazebo','gazebo.svg'], ['Isaac Sim','nvidia.svg'], ['Docker','docker.svg'], ['Linux','linux.svg']
   ]);
   const items = names.map(name => {
     const file = logos.get(name);
