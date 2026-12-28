@@ -19,13 +19,13 @@ function projectCard(p) { const image=safeURL(p.image); return `<article class="
 // https://github.com/ros-infrastructure/artwork and https://github.com/devicons/devicon
 function technologyStrip(names) {
   const logos = new Map([
-    ['ROS 2','ros'], ['Python','python'], ['C++','cplusplus'], ['OpenCV','opencv'],
-    ['PyTorch','pytorch'], ['Gazebo','gazebo'], ['Docker','docker'], ['Linux','linux']
+    ['ROS 2','ros.svg'], ['Python','python.svg'], ['C++','cplusplus.svg'], ['OpenCV','opencv.svg'],
+    ['PyTorch','pytorch.svg'], ['Gazebo','gazebo.svg'], ['Isaac Sim','isaacsim.ico'], ['Docker','docker.svg'], ['Linux','linux.svg']
   ]);
   const items = names.map(name => {
     const file = logos.get(name);
     const label = escapeHTML(name);
-    const mark = file ? `<img src="assets/tech/${file}.svg" alt="">` : "";
+    const mark = file ? `<img src="assets/tech/${file}" alt="">` : "";
     return `<span>${mark}${label}</span>`;
   }).join('');
   return `<div class="tech-strip">

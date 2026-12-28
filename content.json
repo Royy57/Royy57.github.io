@@ -31,7 +31,7 @@
     "contactTitle": "Let’s Connect",
     "contactIntro": "Have a robotics project in mind, a research question, or an idea to exchange? I’d love to hear from you."
   },
-  "technologies": ["ROS 2", "Python", "C++", "OpenCV", "PyTorch", "Gazebo", "Docker", "Linux"],
+  "technologies": ["ROS 2", "Python", "C++", "OpenCV", "PyTorch", "Gazebo", "Isaac Sim", "Docker", "Linux"],
   "expertise": [
     {"title": "Robotics & Control", "items": ["ROS 2", "Motion Planning", "Visual Servoing", "Kinematics & Dynamics", "Gazebo", "Isaac Sim"]},
     {"title": "AI & Computer Vision", "items": ["PyTorch", "Object Detection", "6DoF Pose Estimation", "Reinforcement Learning", "Imitation Learning", "OpenCV"]},
