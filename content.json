@@ -42,7 +42,7 @@
     {"title": "Software & Deployment", "items": ["C++", "Python", "CMake", "Linux", "Git", "Docker", "Dev Containers"]}
   ],
   "experience": [
-    {"role": "Founding Engineer", "organization": "Bumatic", "period": "Jan 2027 — Present", "location": "Porto, Portugal", "description": "I work on autonomous navigation for construction robots. I combine data from multiple sensors to map changing sites, track each robot’s position and help it distinguish building materials and structures from obstacles."},
+    {"role": "Founding Engineer", "organization": "Bumatic", "period": "Jan 2027 — Present", "location": "Porto, Portugal", "description": "Building the autonomy stack for construction robots from the ground up, combining multi-sensor fusion, navigation, mapping and semantic perception."},
     {"role": "Robotics Engineer", "organization": "EVO", "period": "May 2026 — Dec 2026", "location": "Viseu, Portugal", "description": "Built perception, control and reinforcement learning systems for humanoid robots, focusing on transferring behaviors learned in simulation to physical robots."},
     {"role": "Co-Founder & CTO", "organization": "ME3D", "period": "Oct 2025 — Mar 2026", "location": "Boulogne-Billancourt, France", "description": "Led technical strategy and R&D for a platform that applied AI-driven spatial intelligence to fashion e-commerce."},
     {"role": "Robot Vision Engineer", "organization": "ITER Organization", "period": "Feb 2025 — Aug 2025", "location": "Saint-Paul-lez-Durance, France", "description": "Developed a vision-based positioning system for ITER’s remote-handling robots, achieving submillimeter accuracy in tests for operations inside the tokamak."},
