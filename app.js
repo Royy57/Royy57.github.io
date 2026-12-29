@@ -303,6 +303,9 @@ loadPortfolio().then(() => {
       document.querySelectorAll('.showcase').forEach(project => reveal.observe(project));
     }
   }
+  if (currentPage==='about' && document.querySelector('.bio .timeline')) {
+    import('./journey.js').catch(error=>console.warn('Timeline enhancements unavailable',error));
+  }
   const crew = document.querySelector('.robot-crew');
   if (!crew) return;
   const canvas = crew.querySelector('canvas');
