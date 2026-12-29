@@ -1,0 +1,68 @@
+body{--paper:#1c1c1e}
+.page-heading{padding:42px 0 0}
+.page-heading h1{letter-spacing:-.05em}
+.page-heading p{max-width:570px;text-wrap:balance}
+.studio{height:clamp(170px,18vw,235px);margin:0 auto 18px;max-width:1150px}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.notebook button,dialog button{color:inherit;background:none;border:0}
+.notebook{max-width:1010px}
+#filters:not([hidden]),.links,#gallery div,.kind{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#filters{justify-content:center;padding:20px 0;border-block:1px solid var(--line)}
+#filters button{padding:8px 14px;font-size:.88rem;border-radius:22px;border:1px solid var(--line);background:#1b1b1c}
+#filters button:before{content:'';display:inline-block;width:7px;height:7px;background:var(--tone);border-radius:50%;margin-right:8px;vertical-align:2px}
+#filters button:first-child:before{display:none}
+#filters button:hover,#filters [aria-pressed=true]{border-color:var(--tone);color:var(--tone)}
+#filters [aria-pressed=true]{background:color-mix(in srgb,var(--tone) 10%,#131314)}
+
+
+#feed{--rail:21%;position:relative}
+#feed:before{content:'';position:absolute;left:var(--rail);top:20px;bottom:0;width:1px;background:linear-gradient(#ff8787,#ffc070,#ffdb60,#53dbab,#65bfff,#ba90ff,transparent)}
+.year{font-size:1.55rem;letter-spacing:-.04em;margin-left:var(--rail);width:max-content;transform:translateX(-50%);position:relative;color:#fff;background:#131314;padding:12px 0 14px}
+article{display:grid;grid-template-columns:var(--rail) 1fr;position:relative;padding:22px 0 34px}
+article:before{content:'';position:absolute;left:var(--rail);top:35px;transform:translate(-45%,-50%);background:var(--tone);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 5px #131314,0 0 16px var(--tone)}
+.when{text-align:right;padding-right:32px}
+.when time{display:block;font-weight:650;font-size:1rem}
+.when span{color:var(--muted);font-size:.87rem}
+.entry{margin-left:34px;padding-bottom:30px;border-bottom:1px solid var(--line);min-width:0}
+.kind{font:600 .76rem monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--tone);min-height:26px}
+
+.entry h3{margin:10px 0 18px;font-size:clamp(1.55rem,2.4vw,2.1rem);letter-spacing:-.04em;line-height:1.2}
+.entry p{font-size:1.03rem;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.story.logo{display:grid;grid-template-columns:150px 1fr;gap:24px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.photos[data-total="1"]{grid-template-columns:1fr}
+.photos button{position:relative;overflow:hidden;padding:0;border-radius:14px;cursor:zoom-in;align-self:start;background:#10171d;border:1px solid #ffffff12}
+.photos img{width:100%;height:clamp(170px,25vw,300px);object-fit:cover;display:block}
+.photos[data-total="1"] img{height:auto}
+.photos span{position:absolute;inset:0;background:#0007;display:grid;place-items:center;font-size:2rem}
+.links,summary{color:var(--tone);font-weight:600;font-size:.94rem}
+.links button{padding:0 15px 0 0}
+.links a:hover,.links button:hover{color:white}
+summary{cursor:pointer;margin-bottom:16px}
+dialog{background:var(--paper);color:white;border:1px solid #ffffff26;border-radius:18px;max-width:94vw;max-height:92svh;padding:32px}
+dialog::backdrop{background:#000d}
+.close{position:absolute;right:5px;top:3px;font-size:24px;width:32px;height:32px}
+#gallery img{max-width:80vw;max-height:68svh;display:block;margin:auto;object-fit:contain}
+#gallery div{justify-content:center;margin-top:18px;text-align:center}
+#gallery button{color:var(--accent);font-size:22px}
+@media(max-width:720px){
+ #feed{--rail:9px}
+ .year{transform:none;margin-left:28px}
+ article{display:block}
+ .when{text-align:left;padding:0;margin:0 0 10px 28px}
+ .when time{display:inline;margin-right:10px;font-size:.9rem}
+ .entry{margin-left:28px}
+ .entry p{font-size:1rem}
+ .story.logo{display:block}
+ .logo .photos{max-width:126px}
+ .page-heading p{font-size:1rem}
+ #filters{gap:7px;padding:14px 0}
+ #filters button{font-size:.78rem;padding:6px 9px}
+ .studio{margin-bottom:0}
+
+ dialog{padding:27px 16px}
+
+}
+
+.notebook{border-top:1px solid var(--line);padding-top:18px}
+#filters{border-top:none}

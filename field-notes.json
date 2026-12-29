@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2027-01",
+    "category": "Career & Work",
+    "location": "Porto, Portugal",
+    "title": "Joining Bumatic",
+    "description": "I’m starting a new chapter as a Founding Engineer at Bumatic. My first challenge is building the autonomy stack for robots that need to find their way around a construction site that changes every day.",
+    "images": [
+      "assets/field-notes/bumatic.jpg"
+    ],
+    "link": "https://www.bumatic.com/",
+    "linkText": "Visit Bumatic"
+  }
+]

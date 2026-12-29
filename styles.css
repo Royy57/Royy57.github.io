@@ -296,3 +296,5 @@ body[data-page="home"]{
  .connect .page-heading p{font-size:1rem}
 }
 @media(max-width:380px){.connect .contact-card,.contact-links .channel{padding:16px}.channel p{font-size:.85rem}}
+
+@media(min-width:721px) and (max-width:960px){.nav{gap:16px;font-size:.86rem}}
