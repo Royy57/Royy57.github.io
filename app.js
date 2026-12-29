@@ -196,10 +196,76 @@ function projects(data) {
     </div>
   </main>`;
 }
-function contact(data) {const p=data.profile;return `<main id="main" class="wrap">${heading(data.pages.contactTitle,data.pages.contactIntro)}<div class="contact-grid"><section class="panel contact-card"><div class="eyebrow">Get in touch</div><h2>Let’s talk robotics.</h2><p>${escapeHTML(p.location)}</p>${p.email?`<p><a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a></p><a class="button primary" href="mailto:${escapeHTML(p.email)}">Send an Email <span aria-hidden="true">↗</span></a>`:''}</section><section class="contact-links" aria-label="Professional profiles">${safeURL(p.linkedin)?`<a class="panel quick" href="${escapeHTML(safeURL(p.linkedin))}" target="_blank" rel="noopener noreferrer"><strong>LinkedIn <span aria-hidden="true">↗</span></strong><p>Experience, updates, and conversations</p></a>`:''}${safeURL(p.github)?`<a class="panel quick" href="${escapeHTML(safeURL(p.github))}" target="_blank" rel="noopener noreferrer"><strong>GitHub <span aria-hidden="true">↗</span></strong><p>Code, experiments, and robotics projects</p></a>`:''}</section></div></main>`;}
+function contact(data) {
+  const p = data.profile;
+  const icon = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  const pin = icon('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>');
+  const clock = icon('<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>');
+  const copy = icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>');
+  const mail = icon('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>');
+  const cards = [
+    [p.linkedin, 'linkedin', 'LinkedIn', 'Connect professionally'],
+    [p.github, 'github', 'GitHub', 'Explore my repositories'],
+    [p.booking, 'meet', 'Google Meet', 'Book a 30-minute meeting']
+  ];
+  return `<main id="main" class="wrap connect">
+    ${heading(data.pages.contactTitle,data.pages.contactIntro)}
+    <canvas class="handshake" aria-hidden="true"></canvas>
+    <div class="contact-grid">
+      <section class="panel contact-card">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let’s talk robotics.</h2>
+        <div class="contact-meta">${pin}${escapeHTML(p.location)}</div>
+        <div class="contact-meta">${clock}<span><time id="porto-time"></time> · Local time</span></div>
+        ${p.email ? `<div class="email-line"><a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a>
+          <button type="button" class="copy-email" title="Copy email address" aria-label="Copy email address">${copy}</button>
+          <small role="status"></small></div>
+          <a class="button primary" href="mailto:${escapeHTML(p.email)}">${mail} Send an Email</a>` : ''}
+      </section>
+      <section class="contact-links" aria-label="Profiles and scheduling">
+        ${cards.filter(([url])=>safeURL(url)).map(([url,logo,title,description])=>`
+          <a class="panel channel ${logo}" href="${escapeHTML(safeURL(url))}" target="_blank" rel="noopener noreferrer">
+            <img src="assets/contact/${logo}.svg" alt="" width="40" height="40">
+            <div><strong>${title}</strong><p>${description}</p></div><span aria-hidden="true">↗</span>
+          </a>`).join('')}
+      </section>
+    </div>
+  </main>`;
+}
+function initContact() {
+  const time = document.querySelector('#porto-time');
+  const format = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'});
+  function updateTime() { time.textContent = format.format(new Date()); }
+  updateTime();
+  setInterval(updateTime, 1000);
+  const copy = document.querySelector('.copy-email');
+  let reset;
+  copy?.addEventListener('click',async ()=>{
+    const address = copy.previousElementSibling;
+    const message = copy.nextElementSibling;
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      message.textContent = 'Copied!';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      message.textContent = 'Selected for copying';
+    }
+    reset = setTimeout(()=>{message.textContent=''},2600);
+  });
+  import('./handshake.js').catch(error=>{
+    document.querySelector('.handshake').remove();
+    console.warn('Handshake unavailable',error);
+  });
+}
 function project(data) { const id=new URLSearchParams(location.search).get('id'),p=data.projects.find(x=>x.id===id);if(!p){document.title='Project not found | '+data.profile.name;return `<main id="main" class="wrap">${heading('Project not found','This project may have been renamed or removed.')}<div class="center"><a class="button primary" href="${localLink('projects.html')}">Browse Projects</a></div></main>`;}document.title=p.title+' | '+data.profile.name;return `<main id="main" class="wrap detail"><a class="back" href="${localLink('projects.html')}">← All Projects</a><section class="section"><div class="eyebrow">${escapeHTML(p.category)}</div><h1>${escapeHTML(p.title)}</h1>${tags(p.tags)}<p>${escapeHTML(p.summary)}</p>${safeURL(p.image)?`<img class="detail-image" src="${escapeHTML(safeURL(p.image))}" alt="${escapeHTML(p.imageAlt||p.title)}">`:''}<h2>Overview</h2><p>${escapeHTML(p.overview)}</p>${p.contributions.length?`<h2>My Contribution</h2><ul>${p.contributions.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`:''}${p.results?`<h2>Results & Learnings</h2><p>${escapeHTML(p.results)}</p>`:''}<div class="actions">${external(p.repository,'View Code on GitHub','button primary')}${external(p.demo,'Watch Demo','button')}</div></section></main>`;}
 async function loadPortfolio(){try{let data;if(draftMode){const draft=sessionStorage.getItem('portfolioDraft');if(draft)data=JSON.parse(draft);}if(!data){const response=await fetch('content.json',{cache:'no-cache'});if(!response.ok)throw new Error('Content unavailable');data=await response.json();}document.title=(currentPage==='home'?data.profile.name+' | '+data.profile.role:currentPage.charAt(0).toUpperCase()+currentPage.slice(1)+' | '+data.profile.name);document.querySelector('meta[name=description]').content=currentPage==='about'?data.profile.about[0]:data.profile.intro;const renderers={home,about,projects,contact,project};const content=(renderers[currentPage]||home)(data);document.getElementById('site').innerHTML=(draftMode?'<div class="preview-banner">Private draft preview. Changes are not published. <a href="editor.html">Back to editor</a></div>':'')+header(data.profile)+content+footer(data.profile);const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}});document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));}catch(error){document.getElementById('site').innerHTML='<main id="main" class="wrap"><section class="section"><h1>Portfolio content could not load</h1><p>Please reload the page. For local preview, run a local web server as described in README.md.</p><a href="https://www.linkedin.com/in/souvik-roy57/">Find Souvik on LinkedIn</a></section></main>';console.error(error);}}
 loadPortfolio().then(() => {
+  if (document.querySelector('.handshake')) initContact();
   if (document.querySelector('.worksite')) {
     import('./worksite.js').catch(error => console.warn('Construction scene unavailable', error));
   }

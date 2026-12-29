@@ -10,7 +10,7 @@ const templates = {
 };
 const labels = {
   profile:'Profile & introduction',pages:'Page headings & descriptions',technologies:'Core technologies',expertise:'Technical expertise',experience:'Experience',education:'Education',projects:'Projects',
-  name:'Full name',brand:'Navigation name',brandSuffix:'Navigation suffix',role:'Current role / company badge',headline:'Headline — first part',headlineAccent:'Headline — cyan part',intro:'Short homepage introduction',location:'Location',email:'Contact email',github:'GitHub URL',linkedin:'LinkedIn URL',resume:'Résumé file path or URL (optional)',portrait:'Portrait file path or URL (optional)',footer:'Short footer description',about:'About paragraphs',
+  name:'Full name',brand:'Navigation name',brandSuffix:'Navigation suffix',role:'Current role / company badge',headline:'Headline — first part',headlineAccent:'Headline — cyan part',intro:'Short homepage introduction',location:'Location',email:'Contact email',github:'GitHub URL',linkedin:'LinkedIn URL',booking:'Google Calendar booking URL (optional)',resume:'Résumé file path or URL (optional)',portrait:'Portrait file path or URL (optional)',footer:'Short footer description',about:'About paragraphs',
   id:'Project URL ID (unique, lowercase, hyphens)',title:'Title',category:'Category',summary:'Short card description',tags:'Technology tags',featured:'Show on homepage',image:'Image file path or URL (optional)',imageAlt:'Image description for accessibility',repository:'GitHub repository URL (optional)',demo:'Demo URL (optional)',overview:'Project overview',contributions:'Your contributions',results:'Results & learnings (optional)',organization:'Organization',period:'Dates',description:'Description',degree:'Degree',institution:'Institution',items:'Skills',expertiseTitle:'Expertise section title',featuredTitle:'Featured projects title',quickLinksTitle:'Quick links title',aboutTitle:'About page title',aboutIntro:'About page introduction',projectsTitle:'Projects page title',projectsIntro:'Projects page introduction',contactTitle:'Contact page title',contactIntro:'Contact page introduction'
 };
 const longFields = new Set(['intro','footer','summary','overview','description','results','aboutIntro','projectsIntro','contactIntro']);
@@ -18,6 +18,8 @@ function el(tag, props = {}, text) { const node=document.createElement(tag);Obje
 function updateStatus(message) {status.textContent=message;}
 function saveDraft(){try{sessionStorage.setItem('portfolioDraft',JSON.stringify(content));updateStatus('Draft saved in this tab. Download it when you are ready to update your website.');}catch{updateStatus('Browser draft storage is unavailable. Download your content before leaving this page.');}}
 function validate(data) {
+  // Preserve drafts made before the booking link was added.
+  if (data?.profile && data.profile.booking === undefined) data.profile.booking = baseline.profile.booking;
   const assert=(condition,message)=>{if(!condition)throw new Error(message);};
   assert(data && typeof data==='object' && !Array.isArray(data),'The file must contain a portfolio object.');
   for(const section of ['profile','pages']) {assert(data[section] && typeof data[section]==='object'&&!Array.isArray(data[section]),`Missing ${section}.`);for(const key of Object.keys(baseline[section])){if(key==='about'){assert(Array.isArray(data.profile.about)&&data.profile.about.every(x=>typeof x==='string'),'About must be a list of paragraphs.');}else assert(typeof data[section][key]==='string',`Invalid ${section}: ${key}.`);}}
@@ -25,7 +27,7 @@ function validate(data) {
   for(const [section,template] of Object.entries(templates)){assert(Array.isArray(data[section]),`Missing ${section} list.`);for(const item of data[section]){assert(item&&typeof item==='object',`Invalid entry in ${section}.`);for(const [key,value] of Object.entries(template)){if(Array.isArray(value))assert(Array.isArray(item[key])&&item[key].every(x=>typeof x==='string'),`${section}: ${key} must be a list of text.`);else assert(typeof item[key]===typeof value,`${section}: invalid ${key}.`);}}}
   assert(data.profile.name.trim(),'Please enter your name.');
   const ids=new Set();for(const p of data.projects){assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id),'Project URL IDs must use lowercase letters, numbers, and single hyphens.');assert(!ids.has(p.id),'Each project needs a unique URL ID.');ids.add(p.id);assert(p.title.trim(),'Each project needs a title.');}
-  const urls=[data.profile.github,data.profile.linkedin,data.profile.resume,data.profile.portrait,...data.projects.flatMap(p=>[p.repository,p.demo,p.image])];
+  const urls=[data.profile.github,data.profile.linkedin,data.profile.booking,data.profile.resume,data.profile.portrait,...data.projects.flatMap(p=>[p.repository,p.demo,p.image])];
   for(const value of urls){if(!value)continue;const url=new URL(value,location.href);assert(['http:','https:'].includes(url.protocol),'Links must be web URLs or relative asset paths.');}
   assert(!data.profile.email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.profile.email),'Please enter a valid contact email or leave it blank.');
   return data;
