@@ -100,8 +100,16 @@ function project(data) { const id=new URLSearchParams(location.search).get('id')
 async function loadPortfolio(){try{let data;if(draftMode){const draft=sessionStorage.getItem('portfolioDraft');if(draft)data=JSON.parse(draft);}if(!data){const response=await fetch('content.json',{cache:'no-cache'});if(!response.ok)throw new Error('Content unavailable');data=await response.json();}document.title=(currentPage==='home'?data.profile.name+' | '+data.profile.role:currentPage.charAt(0).toUpperCase()+currentPage.slice(1)+' | '+data.profile.name);document.querySelector('meta[name=description]').content=currentPage==='about'?data.profile.about[0]:data.profile.intro;const renderers={home,about,projects,contact,project};const content=(renderers[currentPage]||home)(data);document.getElementById('site').innerHTML=(draftMode?'<div class="preview-banner">Private draft preview. Changes are not published. <a href="editor.html">Back to editor</a></div>':'')+header(data.profile)+content+footer(data.profile);const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}});document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));}catch(error){document.getElementById('site').innerHTML='<main id="main" class="wrap"><section class="section"><h1>Portfolio content could not load</h1><p>Please reload the page. For local preview, run a local web server as described in README.md.</p><a href="https://www.linkedin.com/in/souvik-roy57/">Find Souvik on LinkedIn</a></section></main>';console.error(error);}}
 loadPortfolio().then(() => {
   const crew = document.querySelector('.robot-crew');
-  if (crew) import('./robot-crew.js').catch(error => {
-    crew.remove();
-    console.warn('Robot preview unavailable', error);
-  });
+  if (!crew) return;
+  const canvas = crew.querySelector('canvas');
+  canvas.style.background = 'url("assets/crew-still.webp") center / contain no-repeat';
+  function fallback() {
+    if (!canvas.isConnected) return;
+    const picture = document.createElement('picture');
+    picture.innerHTML = `<source media="(prefers-reduced-motion: reduce)" srcset="assets/crew-still.webp">
+      <img src="assets/crew-loop.webp" width="465" height="300" style="display:block;width:100%;height:auto" alt="Two robots building the initials SR">`;
+    canvas.replaceWith(picture);
+  }
+  canvas.addEventListener('webglcontextlost', fallback, {once:true});
+  import('./robot-crew.js?v=crew3').catch(fallback);
 });

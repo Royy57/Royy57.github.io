@@ -180,6 +180,7 @@ function draw(now) {
   }
   animate(time,clock);
   renderer.render(scene,camera);
+  if (canvas.style.background) canvas.style.background = "";
 }
 function greet(){if(!paused&&!salute)salute=2.2}
 canvas.onpointerenter=e=>{if(e.pointerType==='mouse')greet()};
@@ -193,6 +194,6 @@ preference();
 motion.addEventListener('change',preference);
 document.addEventListener('visibilitychange',refresh);
 new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;
+  visible=entry.isIntersecting && canvas.isConnected;
   refresh();
 }).observe(stage);
