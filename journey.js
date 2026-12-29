@@ -34,18 +34,26 @@ if(nodes.length){
   window.addEventListener('resize',position);
   position();
 }
-const drawings=[
-  `<path d="M8 57H60 M13 56V51H37V56 M18 51L22 44H30L33 51 M21 39L29 16M30 41L38 19 M37 9L63 19M35 17L59 26"/>
-   <circle cx="26" cy="41" r="6"/><circle cx="26" cy="41" r="2"/>
-   <circle cx="34" cy="13" r="6"/><circle cx="34" cy="13" r="2"/>
-   <circle cx="63" cy="23" r="4"/><path d="M63 27V33M55 39V33H71V39 M59 37H67V45H59Z"/>
-   <path opacity=".6" stroke-dasharray="2 4" d="M40 43Q57 54 78 46"/>`,
-  `<path d="M18 57H64M24 57L37 10H45L58 57 M29 40H53 M34 22H48 M28 56L53 40 34 22 45 10 M54 56L29 40 48 22 37 10 M34 8L41 3 48 8H34Z"/>
-   <path d="M35 15L19 19V22H63V19L47 15 M31 28L12 32V35H70V32L51 28 M19 22V27 M63 22V27 M12 35V41 M70 35V41"/>
-   <path opacity=".6" d="M1 22Q9 28 19 27 M63 27Q72 31 82 24 M1 39L12 41 M70 41L82 39"/>`
-];
-document.querySelectorAll('.education-grid article').forEach((el,i)=>{
-  el.querySelector('.meta').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 84 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${drawings[i]}</svg>`);
+const cap=`
+  <path d="M5 18 40 4 75 18 40 32Z" fill="currentColor" fill-opacity=".09"/>
+  <path d="M19 24v11Q40 48 61 35V24"/>
+  <path d="M40 18 69 20.4"/>
+  <ellipse cx="40" cy="18" rx="2.6" ry="1.5" fill="currentColor"/>
+  <g class="tassel">
+    <path d="M69 20.4V33"/>
+    <circle cx="69" cy="35" r="2"/>
+    <path d="M68 37 66 44Q69 45 72 44L70 37Z" fill="currentColor" fill-opacity=".3"/>
+  </g>`;
+const diploma=`
+  <g transform="rotate(-8 40 52)">
+    <path d="M20 47H60C65 47 65 57 60 57H20"/>
+    <ellipse cx="20" cy="52" rx="3.5" ry="5"/>
+    <path d="M20 54Q17 50 21 50M37 47V57L35 62 40 60 45 62 43 57V47"/>
+    <circle cx="40" cy="52" r="3" fill="currentColor"/>
+  </g>`;
+document.querySelectorAll('.education-grid article').forEach(el=>{
+  const master=/master/i.test(el.querySelector('h3').textContent);
+  el.querySelector('.meta').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 84 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><g transform="translate(0 ${master?0:7})">${cap}</g>${master?diploma:''}</svg>`);
   el.querySelector('p').insertAdjacentHTML('afterbegin',pin);
 });
 })();

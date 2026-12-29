@@ -42,3 +42,16 @@
  .bio .timeline p{font-size:.97rem}
 }
 @media(prefers-reduced-motion:reduce){.current .node:after,.rail i{display:none}}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .education-grid article:hover .tassel{
+    transform-origin:69px 20.4px;
+    animation:tassel-swing 1.15s ease-in-out;
+  }
+}
+@keyframes tassel-swing{
+  0%,100%{transform:rotate(0)}
+  22%{transform:rotate(-12deg)}
+  48%{transform:rotate(8deg)}
+  72%{transform:rotate(-4deg)}
+}
