@@ -70,7 +70,6 @@ function about(data) {
         </div>
         <div class="robot-crew">
           <canvas width="620" height="400" aria-label="Two construction robots building the initials SR"></canvas>
-          <button type="button" aria-label="Pause robot animation" hidden>Ⅱ</button>
         </div>
       </div>
       <div class="prose">

@@ -153,10 +153,6 @@ body[data-page="home"]{
 
 .robot-crew{position:relative;width:100%;max-width:300px;margin:26px auto 0}
 .robot-crew canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
-.robot-crew button{position:absolute;right:0;top:0;width:30px;height:30px;border:0;border-radius:50%;background:#27272a;color:var(--text);font-size:12px}
-@media(hover:hover){
-  .robot-crew:not(:hover):not(:focus-within) button{opacity:0}
-}
 @media(max-width:740px){
   .bio .identity{flex-wrap:wrap}
   .robot-crew{flex:0 0 100%;max-width:250px;margin-top:0}

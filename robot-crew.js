@@ -161,15 +161,11 @@ function animate(t,clock){
  wave.rotation.z=1.82+Math.max(hello,cheer)*(-1.16+.48*Math.sin(clock*12));
 }
 
-const pause=stage.querySelector('button');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let last=0, clock=0, frameId=0, visible=false;
 function refresh() {
   cancelAnimationFrame(frameId);
   last=0;
-  pause.hidden=false;
-  pause.textContent=paused?'▶':'Ⅱ';
-  pause.setAttribute('aria-label',paused?'Play robot animation':'Pause robot animation');
   if (!visible || document.hidden) return;
   draw(performance.now());
 }
@@ -188,7 +184,6 @@ function draw(now) {
 function greet(){if(!paused&&!salute)salute=2.2}
 canvas.onpointerenter=e=>{if(e.pointerType==='mouse')greet()};
 canvas.onpointerdown=greet;
-pause.onclick=()=>{paused=!paused;refresh()};
 function preference(){
   paused=motion.matches;
   if(paused){time=span*6+1.6;salute=0}
