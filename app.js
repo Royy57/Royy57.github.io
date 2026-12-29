@@ -149,13 +149,72 @@ function about(data) {
     </section>
   </main>`;
 }
-function projects(data) { return `<main id="main" class="wrap">${heading(data.pages.projectsTitle,data.pages.projectsIntro)}<section class="section"><div class="projects-grid">${data.projects.map(projectCard).join('')}</div>${!data.projects.length?'<p class="empty">Projects will be shared here soon.</p>':''}</section></main>`; }
+// Larger README demonstrations for the Projects page. Keep the homepage stills.
+const projectDemos = new Map([
+  ['stereo-slam', ['demo_kitti05.gif', 'Stereo mapping, loop closure and Nav2 paths on KITTI sequence 05']],
+  ['lidar-occupancy-mapping', ['scene-0916_mapping.gif', 'A LiDAR occupancy grid grows alongside the camera view from nuScenes scene 0916']]
+]);
+const showcaseSizes = new Map([
+  ['pick_place_gazebo.gif', [480,397]], ['counter_3d_boxes.jpg', [1167,777]],
+  ['demo_kitti05.gif', [960,540]], ['scene-0916_mapping.gif', [1088,592]]
+]);
+function projectShowcase(p, i) {
+  const detail = localLink('project.html?id=' + encodeURIComponent(p.id));
+  const demo = projectDemos.get(p.id);
+  const image = safeURL(p.image);
+  const media = demo ? 'assets/projects/' + demo[0] : image;
+  const size = showcaseSizes.get(media.split('/').pop());
+  const alt = demo ? demo[1] : p.imageAlt || p.title;
+  return `<article class="showcase">
+    ${media ? `<a class="showcase-media" href="${escapeHTML(detail)}" aria-label="Explore ${escapeHTML(p.title)}">
+      <picture>
+        ${demo && image ? `<source media="(prefers-reduced-motion: reduce)" srcset="${escapeHTML(image)}">` : ''}
+        <img src="${escapeHTML(media)}" ${size ? `width="${size[0]}" height="${size[1]}"` : ''} alt="${escapeHTML(alt)}" loading="lazy" decoding="async">
+      </picture>
+    </a>` : ''}
+    <div class="showcase-copy">
+      <div class="eyebrow"><span>${String(i+1).padStart(2,'0')}</span> ${escapeHTML(p.category)}</div>
+      <h2>${escapeHTML(p.title)}</h2>
+      <p>${escapeHTML(p.summary)}</p>
+      ${p.results ? `<p class="showcase-result">${escapeHTML(p.results)}</p>` : ''}
+      ${tags(p.tags)}
+      <div class="showcase-actions">
+        <a class="button" href="${escapeHTML(detail)}">Explore Project <span aria-hidden="true">→</span></a>
+        ${external(p.repository,'GitHub ↗','source-link')}
+      </div>
+    </div>
+  </article>`;
+}
+function projects(data) {
+  return `<main id="main">
+    <div class="assembly">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">${heading(data.pages.projectsTitle,data.pages.projectsIntro)}</div>
+    </div>
+    <div class="wrap showcases">
+      ${data.projects.map(projectShowcase).join('') || '<p class="empty">Projects will be shared here soon.</p>'}
+    </div>
+  </main>`;
+}
 function contact(data) {const p=data.profile;return `<main id="main" class="wrap">${heading(data.pages.contactTitle,data.pages.contactIntro)}<div class="contact-grid"><section class="panel contact-card"><div class="eyebrow">Get in touch</div><h2>Let’s talk robotics.</h2><p>${escapeHTML(p.location)}</p>${p.email?`<p><a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a></p><a class="button primary" href="mailto:${escapeHTML(p.email)}">Send an Email <span aria-hidden="true">↗</span></a>`:''}</section><section class="contact-links" aria-label="Professional profiles">${safeURL(p.linkedin)?`<a class="panel quick" href="${escapeHTML(safeURL(p.linkedin))}" target="_blank" rel="noopener noreferrer"><strong>LinkedIn <span aria-hidden="true">↗</span></strong><p>Experience, updates, and conversations</p></a>`:''}${safeURL(p.github)?`<a class="panel quick" href="${escapeHTML(safeURL(p.github))}" target="_blank" rel="noopener noreferrer"><strong>GitHub <span aria-hidden="true">↗</span></strong><p>Code, experiments, and robotics projects</p></a>`:''}</section></div></main>`;}
 function project(data) { const id=new URLSearchParams(location.search).get('id'),p=data.projects.find(x=>x.id===id);if(!p){document.title='Project not found | '+data.profile.name;return `<main id="main" class="wrap">${heading('Project not found','This project may have been renamed or removed.')}<div class="center"><a class="button primary" href="${localLink('projects.html')}">Browse Projects</a></div></main>`;}document.title=p.title+' | '+data.profile.name;return `<main id="main" class="wrap detail"><a class="back" href="${localLink('projects.html')}">← All Projects</a><section class="section"><div class="eyebrow">${escapeHTML(p.category)}</div><h1>${escapeHTML(p.title)}</h1>${tags(p.tags)}<p>${escapeHTML(p.summary)}</p>${safeURL(p.image)?`<img class="detail-image" src="${escapeHTML(safeURL(p.image))}" alt="${escapeHTML(p.imageAlt||p.title)}">`:''}<h2>Overview</h2><p>${escapeHTML(p.overview)}</p>${p.contributions.length?`<h2>My Contribution</h2><ul>${p.contributions.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`:''}${p.results?`<h2>Results & Learnings</h2><p>${escapeHTML(p.results)}</p>`:''}<div class="actions">${external(p.repository,'View Code on GitHub','button primary')}${external(p.demo,'Watch Demo','button')}</div></section></main>`;}
 async function loadPortfolio(){try{let data;if(draftMode){const draft=sessionStorage.getItem('portfolioDraft');if(draft)data=JSON.parse(draft);}if(!data){const response=await fetch('content.json',{cache:'no-cache'});if(!response.ok)throw new Error('Content unavailable');data=await response.json();}document.title=(currentPage==='home'?data.profile.name+' | '+data.profile.role:currentPage.charAt(0).toUpperCase()+currentPage.slice(1)+' | '+data.profile.name);document.querySelector('meta[name=description]').content=currentPage==='about'?data.profile.about[0]:data.profile.intro;const renderers={home,about,projects,contact,project};const content=(renderers[currentPage]||home)(data);document.getElementById('site').innerHTML=(draftMode?'<div class="preview-banner">Private draft preview. Changes are not published. <a href="editor.html">Back to editor</a></div>':'')+header(data.profile)+content+footer(data.profile);const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}});document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));}catch(error){document.getElementById('site').innerHTML='<main id="main" class="wrap"><section class="section"><h1>Portfolio content could not load</h1><p>Please reload the page. For local preview, run a local web server as described in README.md.</p><a href="https://www.linkedin.com/in/souvik-roy57/">Find Souvik on LinkedIn</a></section></main>';console.error(error);}}
 loadPortfolio().then(() => {
   if (document.querySelector('.worksite')) {
     import('./worksite.js').catch(error => console.warn('Construction scene unavailable', error));
+  }
+  if (document.querySelector('.assembly')) {
+    import('./assembly.js').catch(error => console.warn('Assembly animation unavailable', error));
+    if ('IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('revealed');
+          reveal.unobserve(entry.target);
+        }
+      });
+      document.querySelectorAll('.showcase').forEach(project => reveal.observe(project));
+    }
   }
   const crew = document.querySelector('.robot-crew');
   if (!crew) return;
