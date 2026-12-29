@@ -150,3 +150,14 @@ body[data-page="home"]{
 [data-page="home"] .project-card .eyebrow{text-shadow:0 1px 5px #000}
 
 [data-page="home"] .project-image[src$="camera_to_map_kitti07.png"]{object-position:left center;transform:scale(1.23);transform-origin:20% 62%}
+
+.robot-crew{position:relative;width:100%;max-width:300px;margin:26px auto 0}
+.robot-crew canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.robot-crew button{position:absolute;right:0;top:0;width:30px;height:30px;border:0;border-radius:50%;background:#27272a;color:var(--text);font-size:12px}
+@media(hover:hover){
+  .robot-crew:not(:hover):not(:focus-within) button{opacity:0}
+}
+@media(max-width:740px){
+  .bio .identity{flex-wrap:wrap}
+  .robot-crew{flex:0 0 100%;max-width:250px;margin-top:0}
+}

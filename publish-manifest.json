@@ -28,5 +28,7 @@
   "project.html",
   "projects.html",
   "publish-manifest.json",
-  "styles.css"
+  "robot-crew.js",
+  "styles.css",
+  "three.min.js"
 ]
