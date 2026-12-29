@@ -14,7 +14,62 @@ function header(profile) {
   return `<header class="header"><div class="wrap header-inner"><a class="brand" href="${localLink('index.html')}" aria-label="${escapeHTML(profile.name)} home">${escapeHTML(profile.brand)}<span>${escapeHTML(profile.brandSuffix)}</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation">${nav.map(([id,url,label])=>`<a href="${localLink(url)}" ${currentPage===id || currentPage==='project'&&id==='projects'?'aria-current="page"':''}>${label}</a>`).join('')}${external(profile.resume,'Résumé','resume')}</nav></div></header>`;
 }
 function footer(p) { return `<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="${localLink('index.html')}">${escapeHTML(p.brand)}<span>${escapeHTML(p.brandSuffix)}</span></a><p>${escapeHTML(p.footer)}</p></div><div><h3>Navigation</h3><div class="footer-links"><a href="${localLink('about.html')}">About</a><a href="${localLink('projects.html')}">Projects</a><a href="${localLink('contact.html')}">Contact</a></div></div><div><h3>Connect</h3><div class="footer-links">${external(p.github,'GitHub')}${external(p.linkedin,'LinkedIn')}${p.email?`<a href="mailto:${escapeHTML(p.email)}">Email</a>`:''}</div></div></div><div class="copyright">© ${new Date().getFullYear()} ${escapeHTML(p.name)}. All rights reserved.</div></div></footer>`; }
-function expertise(data) { return `<section class="section"><h2 class="section-title">${escapeHTML(data.pages.expertiseTitle)}</h2><div class="expertise-grid">${data.expertise.map((group,i)=>`<article class="panel"><span class="skill-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><h3>${escapeHTML(group.title)}</h3>${tags(group.items)}</article>`).join('')}</div></section>`; }
+// Decorative drawings share a 160 × 88 coordinate system.
+const cube = '<path d="M0 -23 23 -11V13L0 25 -23 13V-11Z M-23 -11 0 1 23 -11 M0 1V25"/>';
+function skillDrawing(title) {
+  switch (title) {
+    case 'Motion Planning & Control':
+      return `<path class="guide" d="M16 76H144 M86 62Q113 78 144 47" stroke-dasharray="3 5"/>
+        <path d="M26 76V70H66V76M33 70L39 58H53L59 70M40 54L55 22 68 27 52 59Z"/>
+        <circle class="hub" cx="46" cy="57" r="7"/><circle cx="46" cy="57" r="2"/>
+        <g class="joint"><path d="M60 17L110 28 107 38 59 30Z M74 25L97 30"/>
+        <circle class="hub" cx="109" cy="33" r="6"/>
+        <path d="M109 39V46 M100 54V46H118V54 M103 45V42H115V45"/>
+        <path class="payload" d="M104 50H114V60H104Z"/></g>
+        <circle class="hub" cx="61" cy="24" r="9"/><circle cx="61" cy="24" r="3"/>`;
+    case 'Computer Vision':
+      return `<path d="M49 13H31V30 M111 13H129V30 M31 58V75H49 M111 75H129V58"/>
+        <g transform="translate(80 43)">${cube}</g>
+        <path class="guide" stroke-dasharray="3 4" d="M80 20V44M57 56L80 44 103 56 M20 44H45 M115 44H140"/>
+        <path class="scan" d="M38 20H122"/>`;
+    case 'Localization & Mapping':
+      return `<g class="guide"><circle cx="80" cy="44" r="36"/><circle cx="80" cy="44" r="23"/>
+        <path d="M24 44H136 M80 4V84" stroke-dasharray="2 5"/></g>
+        <path d="M33 29V17H55 M105 18H129V38 M32 52H51V69H66 M99 73H127V55"/>
+        <g class="sweep"><path fill="currentColor" opacity=".22" stroke="none" d="M80 44L80 8A36 36 0 0 1 110 24Z"/><path d="M80 44L110 24"/></g>
+        <circle class="hub" cx="80" cy="44" r="4"/>
+        <g class="payload">${[[58,25],[95,30],[63,59],[109,52],[87,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>`;
+    case 'Reinforcement Learning': {
+      const layers = [[26,44,62],[14,34,54,74],[24,44,64],[34,54]];
+      const x = i => 26 + 36*i;
+      const edges = layers.slice(1).map((ys,i)=>ys.map(y=>layers[i].map(v=>`M${x(i)} ${v}L${x(i+1)} ${y}`).join('')).join('')).join('');
+      return `<path class="guide" d="${edges}"/><path class="signal" d="M26 44L62 14 98 44 134 34 M26 62L62 54 98 64 134 54"/>
+        ${layers.map((ys,i)=>ys.map(y=>`<circle class="hub" cx="${x(i)}" cy="${y}" r="4.3"/>`).join('')).join('')}`;
+    }
+    case 'Simulation & Sim-to-Real':
+      return `<g transform="translate(37 43)" stroke-dasharray="3 4">${cube}</g>
+        <path class="transfer" d="M70 44H90 M83 37L90 44 83 51"/>
+        <g transform="translate(123 43)">${cube}<path class="payload" opacity=".4" d="M0 1L23 -11V13L0 25Z"/>
+        <path class="payload" opacity=".18" d="M0 1L23 -11 0 -23 -23 -11Z"/></g>`;
+    case 'Software & Deployment':
+      return `<rect x="17" y="17" width="69" height="52" rx="6"/><path d="M17 30H86 M26 24H27 M33 24H34 M40 24H41 M31 41L39 49 31 57 M46 57H59"/>
+        <path class="signal" d="M86 44H116V25H127 M116 44V63H127"/>
+        <path d="M103 44H121 M115 38L121 44 115 50"/>
+        ${[25,44,63].map(y=>`<rect x="125" y="${y-6}" width="23" height="12" rx="3"/><path class="led" d="M131 ${y}h2"/>`).join('')}`;
+    default: return `<g transform="translate(80 43)">${cube}</g>`;
+  }
+}
+function expertise(data) {
+  return `<section class="section"><h2 class="section-title">${escapeHTML(data.pages.expertiseTitle)}</h2>
+    <div class="expertise-grid">${data.expertise.map((group,i)=>`<article class="panel discipline">
+      <div class="drafting" aria-hidden="true">
+        <span>${String(i+1).padStart(2,'0')}</span>
+        <svg viewBox="0 0 160 88" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${skillDrawing(group.title)}</svg>
+      </div>
+      <h3>${escapeHTML(group.title)}</h3>${tags(group.items)}
+    </article>`).join('')}</div>
+  </section>`;
+}
 function projectCard(p) {
   const image = safeURL(p.image);
   const repo = currentPage === 'home' && safeURL(p.repository);
