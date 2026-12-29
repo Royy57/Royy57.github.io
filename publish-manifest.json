@@ -32,5 +32,6 @@
   "publish-manifest.json",
   "robot-crew.js",
   "styles.css",
-  "three.min.js"
+  "three.min.js",
+  "worksite.js"
 ]
